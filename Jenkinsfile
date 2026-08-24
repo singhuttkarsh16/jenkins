@@ -12,26 +12,27 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'echo Building application...'
+                bat 'echo Building website...'
+                bat 'dir'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'echo Running tests...'
+                bat 'if exist index.html (echo index.html found) else (exit /b 1)'
             }
         }
 
         stage('Deploy') {
             steps {
-                bat 'echo Deploying application...'
+                bat 'echo Deploying website...'
             }
         }
     }
 
     post {
         success {
-            echo 'Pipeline completed successfully!'
+            echo 'Website pipeline completed successfully!'
         }
 
         failure {
